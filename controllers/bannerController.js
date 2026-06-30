@@ -1,4 +1,5 @@
 const { convert } = require('convert-svg-to-png');
+const puppeteer = require('puppeteer');
 const { getRules } = require("../utils")
 
 const truncate = (input, length) => input.length > length ? `${input.substring(0, length)}...` : input;
@@ -50,7 +51,7 @@ module.exports = bannerController = async (request, reply) => {
       })
 
       try {
-        const png = await convert(svg);
+        const png = await convert(svg, { launch: { executablePath: puppeteer.executablePath() } });
 
         return reply.send(png);
       } catch (e) {
